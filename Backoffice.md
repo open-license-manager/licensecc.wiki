@@ -8,18 +8,17 @@
 * PrivateKey (UNIQUE)
 
 **Product**
-* PK ProductId
-* FK ProviderId
+* PK1 ProductId
+* PK2 ProviderId
 
 **Software User**
-* PK UserId
-* FK ProviderId
+* PK1 UserId
+* PK2 ProviderId
 * Email (UNIQUE)
 
 **License**
 * PK LicenceId (AUTO)
-* FK ProductId
-* FK UserId
+* FK ProductId, UserId
 * StartDate
 * EndDate (NULL)
 * HostId (NULL)
