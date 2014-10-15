@@ -8,12 +8,10 @@
 * PrivateKey (UNIQUE)
 
 **Product**
-* PK1 ProductId
-* PK2 ProviderId
+* PK ProductId, (FK) ProviderId
 
 **Software User**
-* PK1 UserId
-* PK2 ProviderId
+* PK UserId, (FK) ProviderId
 * Email (UNIQUE)
 
 **License**
@@ -31,6 +29,9 @@
 **Software Provider Sign In**
 
 **Create New License**
+Alternative scenario : create new User, create new Product
+
+**List Licences**
 
 **(Renew License)**
 
