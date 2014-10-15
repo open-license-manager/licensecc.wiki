@@ -27,7 +27,7 @@
 ## Use Cases
 
 **Software Provider Sign Up**
- <<<inlcude>>>
+ \<\<inlcude\>\>
  * Generate Keys
  * Compile (provider specific) license generator and libraries bundle.
 
