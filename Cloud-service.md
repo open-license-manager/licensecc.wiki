@@ -2,11 +2,15 @@
 
 ## Domain
 
-**License**
-
 **Software Provider**
 
 **Product**
-FK Provider
+* FK Provider
+
+**License**
+* FK Product
+* Start Date
+* End Date
+* Host Id (NULL)
 
 **Software User**
