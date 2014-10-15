@@ -29,7 +29,8 @@
 **Software Provider Sign In**
 
 **Create New License**
-Alternative scenario : create new User, create new Product
+Alternative scenario : 
+create new User, create new Product
 
 **List Licences**
 
