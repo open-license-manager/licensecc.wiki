@@ -8,15 +8,17 @@
 
 **Product**
 * PK ProductId
-* FK Provider
+* FK ProviderId
 
 **License**
 * PK LicenceId (AUTO)
-* FK Product
+* FK ProductId
+* FK UserId
 * Start Date
 * End Date
 * Host Id (NULL)
 
 **Software User**
 * PK UserId
+* FK ProviderId
 * Email (NULL)
