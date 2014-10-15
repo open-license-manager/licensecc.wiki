@@ -34,3 +34,5 @@
 **Create New License**
 
 **(Renew License)**
+
+**(Email Expiring Licenses)**
