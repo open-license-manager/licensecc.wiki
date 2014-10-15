@@ -8,15 +8,15 @@
 * PrivateKey or LicenseGenerator?? (UNIQUE)
 
 **Product**
-* PK ProductId, (FK) ProviderId
+* PK ProductId + (FK) ProviderId
 
 **Software User**
-* PK UserId, (FK) ProviderId
+* PK UserId + (FK) ProviderId
 * Email (UNIQUE)
 
 **License**
 * PK LicenceId (AUTO)
-* FK ProductId, UserId
+* FK ProductId + UserId
 * StartDate
 * EndDate (NULL)
 * HostId (NULL)
