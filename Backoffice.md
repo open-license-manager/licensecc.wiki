@@ -28,6 +28,9 @@
 ## Use Cases
 
 **Software Provider Sign Up**
+
 **Software Provider Sign In**
+
 **Create New License**
+
 **(Renew License)**
