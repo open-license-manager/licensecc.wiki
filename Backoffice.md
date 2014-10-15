@@ -5,7 +5,7 @@
 **Software Provider**
 * PK ProviderId
 * Email (UNIQUE)
-* PrivateKey (UNIQUE)
+* PrivateKey or LicenseGenerator?? (UNIQUE)
 
 **Product**
 * PK ProductId, (FK) ProviderId
