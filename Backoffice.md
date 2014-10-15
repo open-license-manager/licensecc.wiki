@@ -6,7 +6,8 @@
 * PK ProviderId
 * Email (UNIQUE)
 * Password
-* PrivateKey or LicenseGenerator?? (UNIQUE)
+* LicenseGenerator?? (UNIQUE)
+* Library headers and compiled files (zip).
 
 **Product**
 * PK ProductId + (FK) ProviderId
@@ -26,6 +27,9 @@
 ## Use Cases
 
 **Software Provider Sign Up**
+ <<inlcude>>
+ * Generate Keys
+ * Compile (provider specific) license generator and libraries bundle.
 
 **Software Provider Sign In**
 
