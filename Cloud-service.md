@@ -5,6 +5,7 @@
 **Software Provider**
 * PK ProviderId
 * Email (UNIQUE)
+* PrivateKey (UNIQUE)
 
 **Product**
 * PK ProductId
@@ -13,12 +14,12 @@
 **Software User**
 * PK UserId
 * FK ProviderId
-* Email (NULL)
+* Email (UNIQUE)
 
 **License**
 * PK LicenceId (AUTO)
 * FK ProductId
 * FK UserId
-* Start Date
-* End Date
-* Host Id (NULL)
+* StartDate
+* EndDate (NULL)
+* HostId (NULL)
