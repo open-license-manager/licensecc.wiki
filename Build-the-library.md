@@ -16,6 +16,7 @@ Open License Manager is reported to work also in the following environments, alt
  * Windows 7/10 MSVC 2015
 
 ## Ubuntu
+Supported Ubuntu distributions are 18.04 (Bionic Beaver) and 16.04 (Xenial)
 
 Install prerequisites:
 ```console
