@@ -1,5 +1,4 @@
 Development
 * Analysis
   * [Backoffice](Backoffice)
-* Build and use
-  * [Build and install](Build and Install Linux)
+* Build and develop (Build-and-install---Linux)
