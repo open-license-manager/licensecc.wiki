@@ -1,4 +1,7 @@
+Intro
+* [Miscellaneous QA](qa)
 Development
 * Analysis
-  * [Backoffice](Backoffice)
-* [Build and develop](Build-the-library)
+  * [Development and usage workflow](development-and-usage-workflow)
+  * [Features & Roadmap](features)
+* [Build and develop](build-the-library)
