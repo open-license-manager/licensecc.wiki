@@ -1,4 +1,4 @@
-#General features:
+# General features:
 
 |                       | Windows BareToMetal | Linux BareToMetal | Linux container (lxc/docker) |Virtual Machine |
 |---------------------- |:-------:|:-------:|:-------:|:-------:|
@@ -11,7 +11,7 @@
 | Floating licenses     | Planned | Planned | Planned | Planned |
 
 
-#Execution limits
+# Execution limits
 Limit execution of licensed software based on:
 
 | | Windows BareToMetal | Linux BareToMetal | Linux container (lxc/docker) |Virtual Machine |
