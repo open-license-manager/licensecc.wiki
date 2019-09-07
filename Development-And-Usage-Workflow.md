@@ -1,12 +1,14 @@
-Below a description of the planned development and usage process.
+Below a description of the planned development and usage process. Comments and progress are reported on [issue #42](https://github.com/open-license-manager/open-license-manager/issues/42)
+
+![dev-build-process](https://user-images.githubusercontent.com/1121667/64474031-e5afff80-d1a0-11e9-9819-f3b7e4e2126d.png)
 
 ## Build release
-Open License Manager developers build a new release merging data to the master branch 
+Open License Manager developers build a new release merging code to the master branch. Implementing [GitFlow](https://nvie.com/posts/a-successful-git-branching-model) this should happen only when a new release is ready to be deployed.
 Travis CI builds the release for the supported environments and deploys it to GitHub release system.
 
 ### Binary release contents
 Binary release contains: 
- * open-license-manager executable (merge of the actual executable and `bootstrap`).
+ * open-license-manager executable (merge of the actual `license++` executable and `bootstrap`).
  * source code of the unconfigured library.
  * source code of (part of) the tests.
  
