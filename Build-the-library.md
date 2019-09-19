@@ -8,8 +8,9 @@ The following environments are included in automated tests carried out every com
  * [Ubuntu](#ubuntu)
    * 16.04
    * 18.04 (bionic) c++ 7.4.0, cmake 3.10.2, boost 1.65, openssl 1.1.1, zlib1g 1:1.2.11
- * [CentOS 7](#centos-7) in Docker container: _ g++ 4.9.2 _, cmake 2.8.12, boost 1.53, openssl 1.0.2, zlib 1.2.7
+ * [CentOS 7](#centos-7) in Docker container: _g++ 4.9.2_ (minimum devtoolset-3), cmake 2.8.12, boost 1.53, openssl 1.0.2, zlib 1.2.7
  * Windows server 1803: MSVC 2017 x64 cmake 3.15, boost 1.71
+ * [Ubuntu 18.04 cross compile for Windows](#ubuntu-cross-compile-for-windows) (mingw 7.3.0, boost 1.71)
  
 ## Manual testing/support status unknown
 Open License Manager is reported to work also in the following environments, although they are maintained manually.
@@ -17,7 +18,6 @@ Open License Manager is reported to work also in the following environments, alt
  * Windows 7/10 MSVC 2015
  * [Windows 7/10 MSVC 16 2019](#windows)
  * Ubuntu 19.04 LXC (development environment)
- * [Ubuntu 18.04 cross compile for Windows](#ubuntu-cross-compile-for-windows) (mingw xxx, openssl, boost)
  
 # Linux
 
@@ -40,13 +40,14 @@ CentOS 7 ships with gcc 4.8 that isn't working for a bug on regular expression. 
 Install prerequisites:
 
 ```console
-yum -y update && yum -y install cmake boost boost-devel boost-static openssl openssl-devel gcc-c++ valgrind valgrind-devel glibc-static centos-release-scl-rh
+yum -y update && yum -y install cmake boost boost-devel boost-static openssl openssl-devel glibc-static centos-release-scl-rh
 
-yum -y install devtoolset-3-gcc devtoolset-3-gcc-c++
+yum -y install devtoolset-3-gcc devtoolset-3-gcc-c++ devtoolset-3-valgrind-devel
 
-update-alternatives --install /usr/bin/gcc-4.9 gcc-4.9 /opt/rh/devtoolset-3/root/usr/bin/gcc 10
-update-alternatives --install /usr/bin/g++-4.9 g++-4.9 /opt/rh/devtoolset-3/root/usr/bin/g++ 10
+scl enable devtoolset-3 bash
 ```
+
+**Update** seem that CentOS 7.6 doesn't support devtoolset-3 anymore. The lowest supported is devtoolset-7.
 
 ### Other linux
 Open License Manager should compile on any recent (2019) linux distribution. Being CentOS 7 the older distribution we keep compatibilty with. 
@@ -86,6 +87,7 @@ make install
 
 ```console
 make test
+ctest -T memcheck
 ```
 
 ## Ubuntu cross compile for Windows
@@ -93,17 +95,42 @@ make test
 Ubuntu version 18.04
 
 ### Prerequisites
+
 ```console
-sudo apt-get install cmake valgrind
+sudo apt-get install cmake valgrind binutils-mingw-w64 mingw-w64 mingw-w64-tools \ 
+	mingw-w64-x86-64-dev libz-mingw-w64-dev wine-stable wine-binfmt
 ```
 
-# Windows
+Download and compile boost:
 
+```
+wget -c https://dl.bintray.com/boostorg/release/1.71.0/source/boost_1_71_0.tar.bz2
+tar xjf boost_1_71_0.tar.bz2
+cd boost_1_71_0
+sudo ln -s /usr/bin/x86_64-w64-mingw32-g++ /usr/local/bin/g++-mingw 
+./bootstrap.sh
+./b2 toolset=gcc-mingw target-os=windows address-model=64 --with-date_time --with-test --with-filesystem --with-program_options --with-regex --with-serialization --with-system runtime-link=static --prefix=./dist release install
+
+```
+
+
+Configure and compile
+ 
+```
+cmake -DCMAKE_TOOLCHAIN_FILE=../modules/toolchain-ubuntu-mingw64.cmake -DOPENSSL_ROOT_DIR=/home/devel/prj/misc/licman/openssl-OpenSSL_1_1_1d/dist -DCMAKE_FIND_DEBUG_MODE=ON -DOPENSSL_USE_STATIC_LIBS=ON -DBOOST_ROOT=/home/devel/prj/misc/licman/boost_1_71_0/dist  ..
+
+```
+
+
+# Windows
+Under windows both MSVC compiler and MinGW are supported
+
+## MSVC (2015~2019)
 Pre-compiled [versions of boost](https://sourceforge.net/projects/boost/files/boost-binaries/) for windows are available at SourceForge. 
 
 For MSVC 2019: recommended cmake => 3.15.2 (the version 3.14 embedded in visual studio is not working with boost 1.71), [boost 1.71 msvc-14.2](https://dl.bintray.com/boostorg/release/1.71.0/binaries/boost_1_71_0-msvc-14.2-64.exe)
 
-~~ Initialize command line tools: ~~
+~~Initialize command line tools:~~
 
 ```
 ~~ "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvarsall.bat" x64 ~~
