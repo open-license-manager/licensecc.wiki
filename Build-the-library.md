@@ -37,17 +37,20 @@ sudo apt-get install cmake valgrind libssl-dev zlib1g-dev libboost-test-dev libb
 
 CentOS 7 ships with gcc 4.8 that isn't working for a bug on regular expression. It's necessary to update to gcc 4.9 or later.
 
+**Update** CentOS 7.6 doesn't support devtoolset-3 anymore. The lowest supported is devtoolset-7. If you installed devtoolset-3 you can still use it. Otherwise you need to install devtoolset-7.
+
 Install prerequisites:
 
 ```console
 yum -y update && yum -y install cmake boost boost-devel boost-static openssl openssl-devel glibc-static centos-release-scl-rh
+yum -y install devtoolset-7-toolchain devtoolset-7-gcc devtoolset-7-gcc-c++ devtoolset-7-valgrind-devel
 
-yum -y install devtoolset-3-gcc devtoolset-3-gcc-c++ devtoolset-3-valgrind-devel
-
-scl enable devtoolset-3 bash
+scl enable devtoolset-7 bash
+export CC=/opt/rh/devtoolset-7/root/usr/bin/gcc
+export CXX=/opt/rh/devtoolset-7/root/usr/bin/g++
 ```
 
-**Update** seem that CentOS 7.6 doesn't support devtoolset-3 anymore. The lowest supported is devtoolset-7.
+Some issue has been reported but the circumstances are not clear (see [issue #53](../../issues/53)). If errors are still there please reopen the issue. 
 
 ### Other linux
 Open License Manager should compile on any recent (2019) linux distribution. Being CentOS 7 the older distribution we keep compatibilty with. 
@@ -112,7 +115,6 @@ sudo ln -s /usr/bin/x86_64-w64-mingw32-g++ /usr/local/bin/g++-mingw
 ./b2 toolset=gcc-mingw target-os=windows address-model=64 --with-date_time --with-test --with-filesystem --with-program_options --with-regex --with-serialization --with-system runtime-link=static --prefix=./dist release install
 
 ```
-
 
 Configure and compile
  
