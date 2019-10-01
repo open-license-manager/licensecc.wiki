@@ -8,7 +8,7 @@ The following environments are included in automated tests carried out every com
  * [Ubuntu](#ubuntu)
    * 16.04
    * 18.04 (bionic) c++ 7.4.0, cmake 3.10.2, boost 1.65, openssl 1.1.1, zlib1g 1:1.2.11
- * [CentOS 7](#centos-7) in Docker container: _g++ 4.9.2_ (minimum devtoolset-3), cmake 2.8.12, boost 1.53, openssl 1.0.2, zlib 1.2.7
+ * [CentOS 7](#centos-7) in Docker container: _g++ 4.9.2_ (minimum devtoolset-7), cmake 2.8.12, boost 1.53, openssl 1.0.2, zlib 1.2.7
  * Windows server 1803: MSVC 2017 x64 cmake 3.15, boost 1.71
  * [Ubuntu 18.04 cross compile for Windows](#ubuntu-cross-compile-for-windows) (mingw 7.3.0, boost 1.71)
  
@@ -50,7 +50,7 @@ export CC=/opt/rh/devtoolset-7/root/usr/bin/gcc
 export CXX=/opt/rh/devtoolset-7/root/usr/bin/g++
 ```
 
-Some issue has been reported but the circumstances are not clear (see [issue #53](../../issues/53)). If errors are still there please reopen the issue. 
+Some issue has been reported but the circumstances are not clear (see [issue #53](../issues/53)). If errors are still there please reopen the issue. 
 
 ### Other linux
 Open License Manager should compile on any recent (2019) linux distribution. Being CentOS 7 the older distribution we keep compatibilty with. 
