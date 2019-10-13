@@ -8,7 +8,7 @@ Travis CI builds the release for the supported environments and deploys it to Gi
 
 ### Binary release contents
 Binary release contains: 
- * open-license-manager executable (merge of the actual `license++` executable and `bootstrap`).
+ * open-license-manager executable (merge of the actual `license_generator` executable and `bootstrap`).
  * source code of the unconfigured library.
  * source code of (part of) the tests.
  
