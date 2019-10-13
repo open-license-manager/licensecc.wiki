@@ -3,17 +3,29 @@
 |                       | Windows BareToMetal | Linux BareToMetal | Linux container (lxc/docker) |Virtual Machine |
 |---------------------- |:-------:|:-------:|:-------:|:-------:|
 | License issue<sup>[1]</sup> | _&alpha;_  |  _&alpha;_ | ?       | _&alpha;_  |
-| Mutiple product versions<sup>[1]</sup> | _&alpha;_  |  _&alpha;_ | ?    | _&alpha;_  |
-| Product features<sup>[1]</sup>      | _&alpha;_  |  _&alpha;_ | ?       | _&alpha;_  |
+| Licensed sw versions  | Planned  |  Planned | Planned | Planned |
+| Licensed sw features      | _Planned_  |  _Planned_ | _Planned_       | _Planned_  |
 | Manage licenses       | Planned | Planned | Planned | Planned |
-| Customizable limits   | Planned | Planned | Planned | Planned |
+| Easy Customizable limits   | Planned | Planned | Planned | Planned |
 | Java bindings         | Planned | Planned | Planned | Planned |
 | Floating licenses     | Planned | Planned | Planned | Planned |
 
-<sup>1</sup>: a rearrangement of the project is planned issue this will probably address these features in alpha stage [#42](https://github.com/open-license-manager/open-license-manager/issues/42)
 
+## License issue
+Issue a license for a given licensed software.  
+
+<sup>1</sup>: Currently is a bit cumbersome activity and it's easy to loose the private key associated to a client. 
+A large rearrangement of the project is planned. This will the licensing issue [#42](https://github.com/open-license-manager/open-license-manager/issues/42)
+
+## License spans multiple software versions
+A licensed software may declare a version (eg 1.0.0). A license may span multiple releases of the software e.g. allow version 1.1.1 but not 2.0.0.
+
+## Licensed software features
+A licensed software may be composed by many features (functions) each one activable independently. Licensing system tells the licensed software which features are enabled, and which features are disabled.
+ 
 ## License Management
-A web application to keep track of the license that have been issued is planned. This will come after the rearrangement of the project. 
+It is necessary to keep track of the licenses that have been issued, of the clients, and their pc identifier. 
+A web application is planned that will provide integration with payment systems to allow licensed software customers to buy licenses.
 
 ## Customizable execution limits
 It should be easy to add and implement your own "execution limit": that is require/forbid some feature in the application execution environment.
@@ -33,7 +45,8 @@ This can be done in multiple ways:
 Status of this implementation is tracked in [issue #4](https://github.com/open-license-manager/open-license-manager/issues/4)
 
 # Implemented/Planned execution limits
-Limit execution of licensed software based on:
+Open License Manager can limit execution of licensed software based on some criteria, called "execution limits".
+Depending on the execution environment some criteria may not be applicable:
 
 | | Windows BareToMetal | Linux BareToMetal | Linux container (lxc/docker) |Virtual Machine |
 |----------------|:------------------:|:------------------:|:------------------:|:------------------:|
@@ -52,6 +65,7 @@ Limit execution of licensed software based on:
 This is the most common limit set on a license, allow the software to expire after the defined date.
 
 ## Disk label/Disk id
+It is possible to limit the execution to a computer that has a certain disk connected.
 This kind of limitation doesn't make sense in linux containerized environments.
 
 ## Cpu Number/Machine memory
