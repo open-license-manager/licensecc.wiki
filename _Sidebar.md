@@ -6,4 +6,4 @@ Development
 * [Build and develop](build-the-library)
 
 Other
-* [Q&A](qa)
+* Eloisa Martinez[Q&A](qa)
