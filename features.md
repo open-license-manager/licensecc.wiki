@@ -1,14 +1,14 @@
 # General features:
 
-|                       | Windows BareToMetal | Linux BareToMetal | Linux container (lxc/docker) |Virtual Machine |
-|---------------------- |:-------:|:-------:|:-------:|:-------:|
-| License issue<sup>[1]</sup> | _&alpha;_  |  _&alpha;_ | ?       | _&alpha;_  |
-| Licensed sw versions  | Planned  |  Planned | Planned | Planned |
-| Licensed sw features      | _Planned_  |  _Planned_ | _Planned_       | _Planned_  |
-| Manage licenses       | Planned | Planned | Planned | Planned |
-| Easy Customizable limits   | Planned | Planned | Planned | Planned |
-| Java bindings         | Planned | Planned | Planned | Planned |
-| Floating licenses     | Planned | Planned | Planned | Planned |
+| Feature                     | Implementation status | 
+|-----------------------------|:---------------------:|
+| License issue<sup>[1]</sup> | _&alpha;_           | 
+| Easy license retrieval      | :heavy_check_mark:  | 
+| Licensed sw features        | _Planned_           |
+| Manage licenses             | Planned             |
+| Easy Customizable limits    | Planned             |
+| Java bindings               | Planned             |
+| Floating licenses           | Planned             |
 
 
 ## License issue
@@ -17,9 +17,16 @@ Issue a license for a given licensed software.
 <sup>1</sup>: Currently is a bit cumbersome activity and it's easy to loose the private key associated to a client. 
 A large rearrangement of the project is planned. This will the licensing issue [#42](https://github.com/open-license-manager/open-license-manager/issues/42)
 
-## License spans multiple software versions
-A licensed software may declare a version (eg 1.0.0). A license may span multiple releases of the software e.g. allow version 1.1.1 but not 2.0.0.
-
+## License retrieval
+Open License Manager, when integrated into a licensed software can automatically find its license file (or multiple license files) based on:
+ 
+ * An environment variable: 
+ 	* Placing the full path of the license file in the environment variable `LICENSE_LOCATION` the library will look for it. Multiple license files can be separated by ';'
+ 	* Placing the full license content in the environment `LICENSE_DATA` will let the library load it.
+ * Placing the license in the same folder of the licensed executable will make the software find its own license. The filename must be the same of the executable, the extension `.lic`. eg. if you're licensing `my_awesome_software.exe` the license file must be in the same folder and must be called `my_awesome_software.lic`.
+ * The calling application can specify the location (or the complete license data) using `LicenseLocation` structure.
+ * Implementing and registering the interface `LicenseLocator` software authors can easily define their own strategy.
+ 
 ## Licensed software features
 A licensed software may be composed by many features (functions) each one activable independently. Licensing system tells the licensed software which features are enabled, and which features are disabled.
  
@@ -60,6 +67,7 @@ Depending on the execution environment some criteria may not be applicable:
 | machine memory | Planned            | Planned            | Planned            | Planned            |
 | virtualization type | Planned | Planned | Planned | Planned |
 | concurrent execution | Planned | Planned | Planned | Planned |
+| licensed sw version | Planned       | Planned            | Planned            | Planned            |
 
 ## Date
 This is the most common limit set on a license, allow the software to expire after the defined date.
@@ -75,3 +83,6 @@ Status of this implementation is tracked in [issue #4](https://github.com/open-l
 
 ## Virtualization type
 Allow the execution of the licensed software only on some type of hardware or virtualized environment eg. only bare to metal, only in virtual machine, only in docker.
+
+## Licensed software version
+A licensed software may declare a version (eg 1.0.0). A license may span multiple releases of the software e.g. allow version 1.1.1 but not 2.0.0.
