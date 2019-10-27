@@ -22,6 +22,9 @@ Open License Manager is reported to work also in the following environments, alt
 # Linux
 
 ## Install prerequisites
+
+Below the prerequisites for compiling open-license-manager. For developing it we use Eclipse. Recent CDT works smoothly with CMake. Remember to install the Ninja package as build system.
+ 
 ### Ubuntu
 Supported Ubuntu distributions are 18.04 (Bionic Beaver) and 16.04 (Xenial)
 
@@ -122,7 +125,6 @@ Configure and compile
 cmake -DCMAKE_TOOLCHAIN_FILE=../modules/toolchain-ubuntu-mingw64.cmake -DOPENSSL_ROOT_DIR=/home/devel/prj/misc/licman/openssl-OpenSSL_1_1_1d/dist -DCMAKE_FIND_DEBUG_MODE=ON -DOPENSSL_USE_STATIC_LIBS=ON -DBOOST_ROOT=/home/devel/prj/misc/licman/boost_1_71_0/dist  ..
 
 ```
-
 
 # Windows
 Under windows both MSVC compiler and MinGW are supported
