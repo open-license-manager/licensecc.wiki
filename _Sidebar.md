@@ -11,9 +11,9 @@ Development
 Usage
   * [integrating in you app](integration)
   * [placing the license file](license-retrieval)
-  * [issue a license](license-issue)
+  * [issue a license](issue-licenses)
   * [pc identifier howto](pc-identifier]
   
 Other
-* [Q&A](qa)
-* [Contributing]()
+  * [Q&A](qa)
+  * [Contributing](https://github.com/open-license-manager/open-license-manager/blob/develop/CONTRIBUTING.md)
