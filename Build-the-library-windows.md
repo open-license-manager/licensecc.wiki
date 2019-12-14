@@ -1,6 +1,5 @@
 This page describes how to build the library. It's a good starting point if you just downloaded it and you want to start explore.
 
-# Windows
 Under windows both MSVC compiler and MinGW are supported
 
 ## MSVC (2015~2019)

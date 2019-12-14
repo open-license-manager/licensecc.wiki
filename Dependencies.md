@@ -6,7 +6,7 @@ The library is composed by two modules: a license generator `lcc` executable, th
  
 #open-license-manager licensecc dependencies
 These are the dependencies of the library you have to link to your code. We try to keep them at a minimum. N.B. boost is always optional and it's never linked to your application.
-The library compiles 
+
 | Operating System               | Openssl    | Zlib                        | Boost<sup>2</sup>   |
 |--------------------------------|:----------:|:---------------------------:|:-------------------:| 
 | Ubuntu 18.04     | :heavy_check_mark: v1.1.1| :question: if req.by openssl| optional(test) 1.65 |
@@ -22,6 +22,7 @@ Notes:
 <sup>2</sup> Boost components required `unit_test_framework`,`system`,`filesystem`
 
 #license generator dependencies
+
 | Operating System               | Openssl      | Zlib                       | Boost<sup>3</sup>       |
 |--------------------------------|:------------:|:--------------------------:|:-----------------------:| 
 | Ubuntu 18.04        |:heavy_check_mark: v1.1.1|:question: if req.by openssl|:heavy_check_mark: 1.65  |
