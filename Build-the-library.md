@@ -1,29 +1,7 @@
-
-This page describes how to build the library. It's a good starting point if you want to start explore.
-
-# Supported environments:
-
-## Automated tests
-The following environments are included in automated tests carried out every commit. 
- * [Ubuntu](#ubuntu)
-   * 16.04
-   * 18.04 (bionic) c++ 7.4.0, cmake 3.10.2, boost 1.65, openssl 1.1.1, zlib1g 1:1.2.11
- * [CentOS 7](#centos-7) in Docker container: _g++ 4.9.2_ (minimum devtoolset-7), cmake 2.8.12, boost 1.53, openssl 1.0.2, zlib 1.2.7
- * Windows server 1803: MSVC 2017 x64 cmake 3.15, boost 1.71
- * [Ubuntu 18.04 cross compile for Windows](#ubuntu-cross-compile-for-windows) (mingw 7.3.0, boost 1.71)
- 
-## Manual testing/support status unknown
-Open License Manager is reported to work also in the following environments, although they are maintained manually.
-
- * Windows 7/10 MSVC 2015
- * [Windows 7/10 MSVC 16 2019](#windows)
- * Ubuntu 19.04 LXC (development environment)
- 
 # Linux
 
 ## Install prerequisites
-
-Below the prerequisites for compiling open-license-manager. For developing it we use Eclipse. Recent CDT works smoothly with CMake. Remember to install the Ninja package as build system.
+Below the prerequisites for compiling open-license-manager. For developing it we use Eclipse. Recent CDT works smoothly with CMake. Remember to install the Ninja package as build system and Cmake Gui for a good eclipse integration.
  
 ### Ubuntu
 Supported Ubuntu distributions are 18.04 (Bionic Beaver) and 16.04 (Xenial)
@@ -36,11 +14,16 @@ sudo apt-get install cmake valgrind libssl-dev zlib1g-dev libboost-test-dev libb
      libboost-date-time-dev build-essential
 ```
 
+For development with eclipse:
+
+```console
+sudo apt-get install cmake-gui 
+```
+
 ### CentOS 7
 
 CentOS 7 ships with gcc 4.8 that isn't working for a bug on regular expression. It's necessary to update to gcc 4.9 or later.
 
-**Update** CentOS 7.6 doesn't support devtoolset-3 anymore. The lowest supported is devtoolset-7. If you installed devtoolset-3 you can still use it. Otherwise you need to install devtoolset-7.
 
 Install prerequisites:
 
@@ -53,7 +36,10 @@ export CC=/opt/rh/devtoolset-7/root/usr/bin/gcc
 export CXX=/opt/rh/devtoolset-7/root/usr/bin/g++
 ```
 
-Some issue has been reported but the circumstances are not clear (see [issue #53](../issues/53)). If errors are still there please reopen the issue. 
+Some issue has been reported in this environment but the circumstances are not clear (see [issue #53](../issues/53)). If errors are still there feel free to reopen the issue. 
+
+### CentOS 8
+CentOS 8 doesn't ship with a static version of openssl. It is necessary to compile it from sources.
 
 ### Other linux
 Open License Manager should compile on any recent (2019) linux distribution. Being CentOS 7 the older distribution we keep compatibilty with. 
@@ -70,17 +56,16 @@ Optional prerequisites:
 ## Download and compile (Linux)
 
 ### Download:
+This project has a submodule (the license generator). Remember to clone it.
 
 ```console
-git clone https://github.com/open-license-manager/open-license-manager.git
+git clone --recursive https://github.com/open-license-manager/open-license-manager.git
 ```
 
 ### Configure:
 
 ```console
-cd open-license-manager/
-mkdir build
-cd build
+cd open-license-manager/build
 cmake .. -DCMAKE_INSTALL_PREFIX=../install
 ```
 
@@ -95,71 +80,52 @@ make install
 make test
 ctest -T memcheck
 ```
+### compile your own boost version
+If you want to compile your own boost version remember to use the flag `runtime-link=static` .
 
-## Ubuntu cross compile for Windows
+### cmake useful flags
 
-Ubuntu version 18.04
+|Definition name           |Description|
+|--------------------------|-----------|
+|LCC_PROJECT_NAME=<str>  | This correspond to the name of the project you're generating licenses for. The flag is optional, if you don't specify it the build system will create a project named `DEFAULT` for you |
+|LCC_LOCATION=<path>     | In case you download the license generator separately this is the folder where it was installed or where his lcc-config.cmake can be found |
+|CMAKE_BUILD_TYPE=Release| generate a release version of the library (should be used as default)|
+|CMAKE_INSTALL_PREFIX    | folder where to install compiled libraries and headers               |
+|BOOST_ROOT              | Folder where boost was installed  (optional) |
+
+## Cross compile on Linux for Windows
+Tested host version Ubuntu 18.04
 
 ### Prerequisites
 
 ```console
 sudo apt-get install cmake valgrind binutils-mingw-w64 mingw-w64 mingw-w64-tools \ 
-	mingw-w64-x86-64-dev libz-mingw-w64-dev wine-stable wine-binfmt
+	mingw-w64-x86-64-dev libz-mingw-w64-dev wine-stable wine-binfmt p7zip-full
 ```
 
 Download and compile boost:
 
-```
+```console
+export CUR_PATH=$(pwd)
 wget -c https://dl.bintray.com/boostorg/release/1.71.0/source/boost_1_71_0.tar.bz2
 tar xjf boost_1_71_0.tar.bz2
+rm boost_1_71_0.tar.bz2
 cd boost_1_71_0
 sudo ln -s /usr/bin/x86_64-w64-mingw32-g++ /usr/local/bin/g++-mingw 
 ./bootstrap.sh
 ./b2 toolset=gcc-mingw target-os=windows address-model=64 --with-date_time --with-test --with-filesystem --with-program_options --with-regex --with-serialization --with-system runtime-link=static --prefix=./dist release install
-
 ```
 
-Configure and compile
+Install OpenSSL:
+
+```console
+wget --no-check-certificate https://bintray.com/vszakats/generic/download_file?file_path=openssl-1.0.2h-win64-mingw.7z -O openssl.7z
+7z x openssl.7z
+rm openssl.7z
+```
+Configure and compile:
  
 ```
-cmake -DCMAKE_TOOLCHAIN_FILE=../modules/toolchain-ubuntu-mingw64.cmake -DOPENSSL_ROOT_DIR=/home/devel/prj/misc/licman/openssl-OpenSSL_1_1_1d/dist -DCMAKE_FIND_DEBUG_MODE=ON -DOPENSSL_USE_STATIC_LIBS=ON -DBOOST_ROOT=/home/devel/prj/misc/licman/boost_1_71_0/dist  ..
+cmake -DCMAKE_TOOLCHAIN_FILE=../modules/toolchain-ubuntu-mingw64.cmake -DOPENSSL_ROOT_DIR=$CUR_PATH/openssl-OpenSSL_1_1_1d/dist -DCMAKE_FIND_DEBUG_MODE=ON -DOPENSSL_USE_STATIC_LIBS=ON -DBOOST_ROOT=$CUR_PATH/boost_1_71_0/dist  ..
 
-```
-
-# Windows
-Under windows both MSVC compiler and MinGW are supported
-
-## MSVC (2015~2019)
-Pre-compiled [versions of boost](https://sourceforge.net/projects/boost/files/boost-binaries/) for windows are available at SourceForge. 
-
-For MSVC 2019: recommended cmake => 3.15.2 (the version 3.14 embedded in visual studio is not working with boost 1.71), [boost 1.71 msvc-14.2](https://dl.bintray.com/boostorg/release/1.71.0/binaries/boost_1_71_0-msvc-14.2-64.exe)
-
-~~Initialize command line tools:~~
-
-```
-~~ "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvarsall.bat" x64 ~~
-```
-
-Configure the library:
-
-```
-cmake .. -G "Visual Studio 16 2019" -A x64 -DBOOST_ROOT="C:\local\boost"  //(or where boost was installed)
-```
-
-### Supported cmake definitions/options
-Below a list of some useful cmake configurations 
-
-|Definition name|Description|
-|---------------|-----------|
-|-DSTATIC_RUNTIME=1        |link statically to the standard and runtime support libraries (compiler flag /MT)|
-|-DCMAKE_BUILD_TYPE=Release|link to the release version of the boost libraries|
-|-DCMAKE_INSTALL_PREFIX=C:\.. | folder where to install libraries and headers |
-|-DBOOST_ROOT=C:\.. | folder where boost is installed. If cmake is reporting boost not found consider updating cmake. |
-
-Compile and test (command line)
-
-```
-cmake --build . --target install --config Release
-
-ctest -C Release
 ```

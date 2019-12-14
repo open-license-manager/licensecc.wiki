@@ -1,21 +1,24 @@
 # General features:
 
-| Feature                     | Implementation status | 
-|-----------------------------|:---------------------:|
-| License issue<sup>[1]</sup> | _&alpha;_           | 
-| Easy license retrieval      | :heavy_check_mark:  | 
-| Licensed sw features        | _Planned_           |
-| Manage licenses             | Planned             |
-| Easy Customizable limits    | Planned             |
-| Java bindings               | Planned             |
-| Floating licenses           | Planned             |
+| Feature                        | Implementation status | 
+|--------------------------------|:---------------------:|
+| Demo licenses                  | :heavy_check_mark:    |
+| Licenses limited by hardware id| :heavy_check_mark:    |
+| Easy license retrieval         | :heavy_check_mark:    | 
+| Virtualized environments support | Planned             |
+| Manage licenses                | Planned               |
+| Easy Customizable limits       | Planned               |
+| Java bindings                  | Planned               |
+| Floating licenses              | Planned               |
 
 
-## License issue
-Issue a license for a given licensed software.  
+## Demo licenses
+Software editors often want to release a trial license that is not linked to a specified machine, but just limit the usage in time or to some other feature (number of cpu, process memory).
+See [execution limits](Implemented/Planned execution limits) section.
 
-<sup>1</sup>: Currently is a bit cumbersome activity and it's easy to loose the private key associated to a client. 
-A large rearrangement of the project is planned. This will the licensing issue [#42](https://github.com/open-license-manager/open-license-manager/issues/42)
+## Licenses limited by hardware id
+Release a that is linked to a specified machine hardware id. Currently there are different kinds of 
+hardware id that can be used.
 
 ## License retrieval
 Open License Manager, when integrated into a licensed software can automatically find its license file (or multiple license files) based on:
@@ -39,8 +42,7 @@ It should be easy to add and implement your own "execution limit": that is requi
 
 ## Java bindings
 The application should support bindings to java language. This is especially challenging on the api side.
-Since the api is public, and the library is packaged as a separate dll/so everybody can compile a version of it 
-always returning LICENSE_OK. 
+Since the api is public, and the library is packaged as a separate dll/so everybody can compile a version of it always returning LICENSE_OK. 
 
 ## Floating licenses
 Limit the execution of the licensed software to a certain number of instances per license. 
@@ -65,7 +67,7 @@ Depending on the execution environment some criteria may not be applicable:
 | cpu number     | Planned            | Planned            | Planned            | Planned            |
 | process memory | Planned            | Planned            | Planned            | Planned            |
 | machine memory | Planned            | Planned            | Planned            | Planned            |
-| virtualization type | Planned | Planned | Planned | Planned |
+| virtualization type | Planned       | Planned            | Planned            | Planned            |
 | concurrent execution | Planned | Planned | Planned | Planned |
 | licensed sw version | Planned       | Planned            | Planned            | Planned            |
 
