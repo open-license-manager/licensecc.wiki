@@ -4,7 +4,7 @@ Dependencies varies with the environment, if you're building the library for the
 
 The library is composed by two modules: a license generator `lcc` executable, that also works as a project configuration tool, and the open-license-manager C++ library itself `licensecc` (the part you have to integrate in your application).
  
-#open-license-manager licensecc dependencies
+#Open-license-manager `licensecc` dependencies
 These are the dependencies of the library you have to link to your code. We try to keep them at a minimum. N.B. boost is always optional and it's never linked to your application.
 
 | Operating System               | Openssl    | Zlib                        | Boost<sup>2</sup>   |
@@ -21,7 +21,7 @@ Notes:
 <sup>1</sup> If you plan to run the windows executable under Linux with wine it is necessary to use OpenSSL.
 <sup>2</sup> Boost components required `unit_test_framework`,`system`,`filesystem`
 
-#license generator dependencies
+#License generator dependencies
 
 | Operating System               | Openssl      | Zlib                       | Boost<sup>3</sup>       |
 |--------------------------------|:------------:|:--------------------------:|:-----------------------:| 
