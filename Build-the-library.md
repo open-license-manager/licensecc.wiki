@@ -17,18 +17,16 @@ sudo apt-get install cmake valgrind libssl-dev zlib1g-dev libboost-test-dev libb
 For development with eclipse:
 
 ```console
-sudo apt-get install cmake-gui 
+sudo apt-get install cmake-gui ninja-build
 ```
 
 ### CentOS 7
 
 CentOS 7 ships with gcc 4.8 that isn't working for a bug on regular expression. It's necessary to update to gcc 4.9 or later.
-
-
 Install prerequisites:
 
 ```console
-yum -y update && yum -y install cmake boost boost-devel boost-static openssl openssl-devel glibc-static centos-release-scl-rh
+yum -y update && yum -y install wget boost boost-devel boost-static openssl openssl-devel glibc-static centos-release-scl-rh
 yum -y install devtoolset-7-toolchain devtoolset-7-gcc devtoolset-7-gcc-c++ devtoolset-7-valgrind-devel
 
 scl enable devtoolset-7 bash
@@ -36,27 +34,54 @@ export CC=/opt/rh/devtoolset-7/root/usr/bin/gcc
 export CXX=/opt/rh/devtoolset-7/root/usr/bin/g++
 ```
 
-Some issue has been reported in this environment but the circumstances are not clear (see [issue #53](../issues/53)). If errors are still there feel free to reopen the issue. 
+Centos 7 ships with CMake 2.8.11 that's not supported anymore. You need to compile and install a newer (>3.6) version of CMake.
+
+```console
+wget https://cmake.org/files/v3.11/cmake-3.11.0.tar.gz 
+tar zxvf cmake-3.11.0.tar.gz 
+cd cmake-3.11.0
+./bootstrap 
+make 
+sudo make install
+cmake --version #(check it's 3.11.0) 
+```
+
+If you don't want to install all these prerequisites you can also build the library in a docker container. Check for the corresponding section in the `.travis.yml` file at the base of the project.
 
 ### CentOS 8
+Install prerequisites:
+
+```console
+yum -y update && yum -y groupinstall 'Development Tools' 
+yum -y install wget cmake boost boost-devel openssl-devel zlib-devel  
+dnf -y --enablerepo=PowerTools install boost-static 
+```
+
 CentOS 8 doesn't ship with a static version of openssl. It is necessary to compile it from sources.
+
+```console
+wget https://github.com/openssl/openssl/archive/OpenSSL_1_1_1d.tar.gz 
+tar xzf OpenSSL_1_1_1d.tar.gz && cd openssl-OpenSSL_1_1_1d 
+./config && make -j 8
+sudo make install 
+```
 
 ### Other linux
 Open License Manager should compile on any recent (2019) linux distribution. Being CentOS 7 the older distribution we keep compatibilty with. 
 
 Minimum prerequisites
-* gcc => 4.9 (this requirement is strict. gcc 4.8.x isn't working), cmake => 2.8.12
-* zlib, openssl => 1.0.2 
-* Boost => 1.53
+*   gcc => 4.9, cmake => 3.6
+*   zlib, openssl => 1.0.2 
+*   Boost => 1.53 (If you want to compile your own boost version remember to use the flag `runtime-link=static`)
 
 Optional prerequisites:
-* Dbus (if you want to enable dbus generated identifiers) 
-* Doxygen
+*   Dbus (if you want to enable dbus generated identifiers) 
+*   Doxygen
 
-## Download and compile (Linux)
+## Download and compile
 
 ### Download:
-This project has a submodule (the license generator). Remember to clone it.
+This project has a submodule (the license generator). Remember to add the option `--recursive` to clone it.
 
 ```console
 git clone --recursive https://github.com/open-license-manager/open-license-manager.git
@@ -80,8 +105,6 @@ make install
 make test
 ctest -T memcheck
 ```
-### compile your own boost version
-If you want to compile your own boost version remember to use the flag `runtime-link=static` .
 
 ### cmake useful flags
 
