@@ -1,50 +1,48 @@
 # General features:
 
-| Feature                        | Implementation status | 
-|--------------------------------|:---------------------:|
-| Demo licenses                  | :heavy_check_mark:    |
-| Licenses limited by hardware id| :heavy_check_mark:    |
-| Easy license retrieval         | :heavy_check_mark:    | 
-| Virtualized environments support | Planned             |
-| Manage licenses                | Planned               |
-| Easy Customizable limits       | Planned               |
-| Java bindings                  | Planned               |
-| Floating licenses              | Planned               |
+| Feature                              | Implementation status | 
+|--------------------------------------|:---------------------:|
+| Trial license with expiry date       | :heavy_check_mark:    |
+| Link software to "physical" hardware | :heavy_check_mark:    |
+| Virtual machine detection            | In progress           |
+| Easy license retrieval               | :heavy_check_mark:    | 
+| Manage licenses                      | Planned               |
+| Easy Customizable limits             | Planned               |
+| Java/C# bindings                     | Planned               |
+| Floating/network licenses            | Planned               |
 
-
-## Demo licenses
+## Issue a "demo" license with only expiry date.
 Software editors often want to release a trial license that is not linked to a specified machine, but just limit the usage in time or to some other feature (number of cpu, process memory).
 See [execution limits](Implemented/Planned execution limits) section.
 
-## Licenses limited by hardware id
-Release a that is linked to a specified machine hardware id. Currently there are different kinds of 
-hardware id that can be used.
+## Licenses linked to "physical" hardware id
+Link the software to a physical hardware (a pc). In this scenario the software editor wants his software to be executed on a specific piece of hardware. We suppose the operating system is installed "bare to metal" and we're able to calculate an identifier of that hardware. This isn't always true for virtualized environments for which alternative strategies must be planned [eg. floating licenses (not yet implemented)]. See the section on [hardware identifiers](hardware-identifiers) for a detailed discussion of the use cases.
+
+Depending on the situation there are are different kinds of hardware id that can be used. See [execution limits](Implemented/Planned execution limits) section.
+
+## Virtual machine detection
+Detect if the software is running in a virtualized environment and (optionally) forbid the execution. This is useful if software editors want to prevent the execution in virtual machines (lxc/dockers...) and be able to compute a meaningful hardware id. 
+Another use case is the software is to be used only in a specific class of virtualized environments. For instance it was initially packaged as a docker image, the software editor don't want it to be "extracted" and placed elsewhere.
 
 ## License retrieval
-Open License Manager, when integrated into a licensed software can automatically find its license file (or multiple license files) based on:
+Open License Manager, when integrated into a licensed software will find its license file based on many different strategies.
+It can handle multiple licenses at the same time. See the wiki page about [license retrieval](license-retrieval) for details.
  
- * An environment variable: 
- 	* Placing the full path of the license file in the environment variable `LICENSE_LOCATION` the library will look for it. Multiple license files can be separated by ';'
- 	* Placing the full license content in the environment `LICENSE_DATA` will let the library load it.
- * Placing the license in the same folder of the licensed executable will make the software find its own license. The filename must be the same of the executable, the extension `.lic`. eg. if you're licensing `my_awesome_software.exe` the license file must be in the same folder and must be called `my_awesome_software.lic`.
- * The calling application can specify the location (or the complete license data) using `LicenseLocation` structure.
- * Implementing and registering the interface `LicenseLocator` software authors can easily define their own strategy.
- 
-## Licensed software features
+## Licensed software features (partially implemented)
 A licensed software may be composed by many features (functions) each one activable independently. Licensing system tells the licensed software which features are enabled, and which features are disabled.
  
-## License Management
+## License Management (planned)
 It is necessary to keep track of the licenses that have been issued, of the clients, and their pc identifier. 
 A web application is planned that will provide integration with payment systems to allow licensed software customers to buy licenses.
 
-## Customizable execution limits
+## Customizable execution limits (planned)
 It should be easy to add and implement your own "execution limit": that is require/forbid some feature in the application execution environment.
 
-## Java bindings
-The application should support bindings to java language. This is especially challenging on the api side.
-Since the api is public, and the library is packaged as a separate dll/so everybody can compile a version of it always returning LICENSE_OK. 
+## Java/C# bindings (planned)
+The application should support bindings to java language. The library has to be compiled as a .dll for use with JNI or C# integration layer. This is especially challenging on the api side.
+Since the api is public, and the library is packaged as a separate .dll/.so everybody can compile a version of it always returning LICENSE_OK easily defeating the license schema. 
 
-## Floating licenses
+## Floating licenses (planned)
 Limit the execution of the licensed software to a certain number of instances per license. 
 This can be done in multiple ways:
 	* without a central server, using broadcast or scanning the local network to find peers.
@@ -88,3 +86,5 @@ Allow the execution of the licensed software only on some type of hardware or vi
 
 ## Licensed software version
 A licensed software may declare a version (eg 1.0.0). A license may span multiple releases of the software e.g. allow version 1.1.1 but not 2.0.0.
+
+# 

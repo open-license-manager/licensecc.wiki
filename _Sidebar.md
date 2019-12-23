@@ -12,7 +12,7 @@ Usage
   * [integrating in you app](integration)
   * [placing the license file](license-retrieval)
   * [issue a license](issue-licenses)
-  * [pc identifier howto](pc-identifier]
+  * [hardware identifier howto](hardware-identifiers)
   
 Other
   * [Q&A](qa)
