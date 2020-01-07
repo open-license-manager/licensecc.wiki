@@ -2,10 +2,17 @@ This page describes how to build the library. It's a good starting point if you 
 
 Under windows both MSVC compiler and MinGW are supported
 
-## MSVC (2015~2019)
+## MSVC (2015~2019) - prerequisites
 Pre-compiled [versions of boost](https://sourceforge.net/projects/boost/files/boost-binaries/) for windows are available at SourceForge. 
 
 For MSVC 2019: recommended cmake => 3.15.2 (the version 3.14 embedded in visual studio is not working with boost 1.71), [boost 1.71 msvc-14.2](https://dl.bintray.com/boostorg/release/1.71.0/binaries/boost_1_71_0-msvc-14.2-64.exe)
+
+### Download:
+This project has a submodule (the license generator). Remember to add the option `--recursive` to clone it.
+
+```console
+git clone --recursive https://github.com/open-license-manager/open-license-manager.git
+```
 
 ~~Initialize command line tools:~~
 
