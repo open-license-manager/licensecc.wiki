@@ -4,7 +4,7 @@
 Below the prerequisites for compiling open-license-manager. For developing it we use Eclipse. Recent CDT works smoothly with CMake. Remember to install the Ninja package as build system and Cmake Gui for a good eclipse integration.
  
 ### Ubuntu
-Supported Ubuntu distributions are 18.04 (Bionic Beaver) and 16.04 (Xenial)
+Supported Ubuntu distributions are 18.04 (Bionic Beaver) and 16.04 (Xenial) though it should be possible to build on any recent Ubuntu version.
 
 Install prerequisites:
 
@@ -113,11 +113,12 @@ ctest -T memcheck
 |LCC_PROJECT_NAME=<str>  | This correspond to the name of the project you're generating licenses for. The flag is optional, if you don't specify it the build system will create a project named `DEFAULT` for you |
 |LCC_LOCATION=<path>     | In case you download the license generator separately this is the folder where it was installed or where his lcc-config.cmake can be found |
 |CMAKE_BUILD_TYPE=Release| generate a release version of the library (should be used as default)|
-|CMAKE_INSTALL_PREFIX    | folder where to install compiled libraries and headers               |
-|BOOST_ROOT              | Folder where boost was installed  (optional) |
+|CMAKE_INSTALL_PREFIX    | folder where to install compiled libraries and headers. (default: /usr/local)               |
+|BOOST_ROOT              | Folder where boost was installed (optional: if you installed boost using system package manager this should not be necessary) |
+|OPENSSL_ROOT            | Folder where OpenSSL was installed (optional: if you installed openssl as system package this should not be necessary) |
 
 ## Cross compile on Linux for Windows
-Tested host version Ubuntu 18.04
+Tested on host: Ubuntu 18.04
 
 ### Prerequisites
 
