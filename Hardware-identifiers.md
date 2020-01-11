@@ -18,8 +18,6 @@ Depending on how containers are used having hardware identifiers may make sense 
 to avoid to pollute the external distribution it makes perfect sense to have an hardware identifier, if users are running dockers in a kubernetes cluster it makes no sense at all.
 
 ## Identifier Generation
-Below the identifier generation workflow. 
+Below the identifier generation workflow (to be implemented). 
 
-
-If the licensed software specify the parameter
-If the licensed software uses `STRATEGY_DEFAULT` and the strategy generates an unstable identifier it is possible to ask the user to set t 
+![pc-id selection](https://raw.githubusercontent.com/wiki/open-license-manager/open-license-manager/pc-id-selection.png)
