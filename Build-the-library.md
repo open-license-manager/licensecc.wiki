@@ -1,5 +1,7 @@
 # Linux
 
+## this wiki is outdated! the new version has been moved [here](http://open-license-manager.github.io/open-license-manager/development/Build-the-library.html) 
+
 ## Install prerequisites
 Below the prerequisites for compiling open-license-manager. For developing it we use Eclipse. Recent CDT works smoothly with CMake. Remember to install the Ninja package as build system and Cmake Gui for a good eclipse integration.
  
